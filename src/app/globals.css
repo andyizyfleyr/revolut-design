@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f3f4f5;
+  --foreground: #050409;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior: none;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Fond écran calé sur la référence : halo bleu nuit linéaire (uniforme sur la largeur) retombant sur #050409 à 52 % */
+.screen-bg {
+  background-color: #050409;
+  background-image: linear-gradient(
+    180deg,
+    #161d30 0%,
+    #131830 9%,
+    #0a1031 13%,
+    #070b2c 17.5%,
+    #030728 22%,
+    #02041f 26%,
+    #01041a 30%,
+    #010111 35%,
+    #02010d 39%,
+    #020209 43%,
+    #03030a 48%,
+    #050409 52%
+  );
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Blinking caret of the amount input */
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.86em;
+  margin-top: 0.1em;
+  border-radius: 1px;
+  background: #5b6cff;
+  animation: caret-blink 1.1s steps(1, end) infinite;
+}
+@keyframes caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+}
